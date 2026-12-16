@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <form method="post" action="">
                     <div class="field">
                         <label for="email">Email address</label>
-                        <input id="email" name="email" type="email" placeholder="you@school.edu" autocomplete="username" required>
+                        <input id="email" name="email" type="email" placeholder="Enter your email" autocomplete="username" required>
                     </div>
 
                     <div class="field">
