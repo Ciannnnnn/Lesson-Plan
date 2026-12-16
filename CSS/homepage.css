@@ -1,113 +1,114 @@
-.dashboard-body {
-	background-position: center;
+:root {
+    --wood: #1e1814;
+    --glass: rgba(48, 39, 31, 0.72);
+    --line: rgba(190, 170, 140, 0.3);
+    --gold: #d6a862;
+    --text: #ece5d8;
 }
 
-.dashboard-page {
-	padding: 24px 0 0;
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 213px 1fr;
+    grid-template-rows: 63px 1fr;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    /* Add images/bookshelf.jpg. The stripes show if it is missing. */
+    background:
+        url("../images/bookshelf.jpg") center / cover fixed,
+        repeating-linear-gradient(90deg,
+            #2b1d18 0 28px, #1f2a22 28px 52px, #3a241c 52px 90px,
+            #1b2024 90px 118px, #33202a 118px 140px) fixed,
+        var(--wood);
 }
 
-.dashboard-topbar {
-	min-height: 58px;
-	padding: 0 clamp(24px, 6vw, 88px) 16px;
+.sidebar, .topbar {
+    background: rgba(30, 24, 20, 0.88);
+    backdrop-filter: blur(10px);
 }
 
-.dashboard-brand {
-	font-size: 20px;
+.sidebar { grid-row: 1 / 3; border-right: 1px solid var(--line); }
+
+.brand {
+    height: 63px;
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+    border-bottom: 1px solid var(--line);
+    font: 600 19px Lora, serif;
 }
 
-.dashboard-actions {
-	display: flex;
-	align-items: center;
-	gap: 18px;
+nav { padding: 14px 13px; }
+
+nav a {
+    display: block;
+    padding: 10px 14px;
+    margin-bottom: 5px;
+    border-left: 4px solid transparent;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
 }
 
-.dashboard-nav-buttons {
-	display: flex;
-	align-items: center;
-	gap: 8px;
+nav a:hover { background: rgba(214, 168, 98, 0.1); }
+
+nav a.active {
+    border-left-color: var(--gold);
+    background: rgba(214, 168, 98, 0.2);
+    color: var(--gold);
 }
 
-.dashboard-nav-button {
-	min-height: 40px;
-	padding: 0 13px;
-	border: 0;
-	border-radius: 4px;
-	background: rgba(255, 253, 246, .08);
-	color: #fffdf6;
-	cursor: pointer;
-	font: inherit;
-	font-size: 12px;
-	white-space: nowrap;
-	transition: background .18s ease, color .18s ease;
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 22px;
+    border-bottom: 1px solid var(--line);
 }
 
-.dashboard-nav-button:hover,
-.dashboard-nav-button.is-current {
-	background: #fffdf6;
-	color: #18211d;
+.breadcrumb { color: #a99f90; margin-right: auto; }
+.breadcrumb span { color: var(--text); }
+
+.search {
+    width: min(275px, 35vw);
+    padding: 7px 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--text);
 }
 
-.dashboard-nav-button:focus-visible,
-.dashboard-logout:focus-visible {
-	outline: 3px solid #c2924e;
-	outline-offset: 3px;
+.profile { display: flex; align-items: center; gap: 8px; margin-left: 100px; }
+
+.avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #7d766c;
+    fill: #d7d0c4;
 }
 
-.dashboard-logout {
-	display: inline-flex;
-	min-height: 40px;
-	align-items: center;
-	padding: 0 17px;
-	border: 0;
-	border-radius: 4px;
-	color: #fffdf6;
-	font-size: 13px;
-	font-weight: 600;
-	text-decoration: none;
-	transition: background .18s ease, color .18s ease;
+a:focus-visible, .search:focus-visible { outline: 2px solid var(--gold); }
+
+.content { display: flex; padding: 26px 22px 27px 27px; }
+
+.glass-card {
+    flex: 1;
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
 }
 
-.dashboard-logout:hover {
-	background: #fffdf6;
-	color: #18211d;
-}
-
-.dashboard-content {
-	flex: 1;
-	margin-top: 20px;
-	background: #fff;
-}
-
-@media (max-width: 480px) {
-	.dashboard-page {
-		padding: 18px 0 0;
-	}
-
-	.dashboard-topbar {
-		padding-right: 16px;
-		padding-left: 16px;
-	}
-
-	.dashboard-actions {
-		align-items: flex-end;
-		flex-direction: column-reverse;
-		gap: 10px;
-	}
-
-	.dashboard-nav-buttons {
-		max-width: calc(100vw - 32px);
-		flex-wrap: wrap;
-		justify-content: flex-end;
-		gap: 6px;
-	}
-
-	.dashboard-nav-button {
-		min-height: 34px;
-		padding: 0 9px;
-		font-size: 11px;
-	}
-
-	.dashboard-logout {
-		padding: 0 12px;
-	}
+@media (max-width: 760px) {
+    body { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; }
+    .sidebar { grid-row: auto; }
+    nav { display: flex; overflow-x: auto; }
+    nav a { white-space: nowrap; }
+    .topbar { min-height: 63px; }
+    .breadcrumb, .search { display: none; }
+    .profile { margin-left: auto; }
 }
