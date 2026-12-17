@@ -9,7 +9,6 @@ $links = [
     'resources' => ['Resources & Library', 'resources.php'],
     'schedules' => ['Class Schedules', 'schedules.php'],
     'analytics' => ['Analytics & Outcomes', 'analytics.php'],
-    'settings'  => ['Settings', 'settings.php'],
 ];
 ?>
 <aside class="sidebar">
@@ -27,11 +26,17 @@ $links = [
     <div class="breadcrumb">Dashboard &rsaquo; <span>Active Curriculum</span></div>
     <input type="search" class="search" aria-label="Search"
            placeholder="Search lessons, resources, or standards...">
-    <div class="profile">
-        <svg class="avatar" viewBox="0 0 30 30" aria-hidden="true">
-            <circle cx="15" cy="11" r="5"/>
-            <path d="M5 28a10 10 0 0 1 20 0z"/>
-        </svg>
-        <span><?= htmlspecialchars($username) ?></span>
-    </div>
+    <details class="profile-menu">
+        <summary class="profile">
+            <svg class="avatar" viewBox="0 0 30 30" aria-hidden="true">
+                <circle cx="15" cy="11" r="5"/>
+                <path d="M5 28a10 10 0 0 1 20 0z"/>
+            </svg>
+            <span><?= htmlspecialchars($username) ?></span>
+        </summary>
+        <div class="profile-dropdown">
+            <a href="settings.php">Settings</a>
+            <a href="../index.php">Logout</a>
+        </div>
+    </details>
 </header>
