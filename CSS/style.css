@@ -16,7 +16,7 @@
             min-height: 100vh;
             margin: 0;
             color: var(--ink);
-            background: #18211d url("../Pictures/bgBook.jpg") center / cover fixed no-repeat;
+            background: #18211d url("../Assets/Pictures/bgBook.jpg") center / cover fixed no-repeat;
             font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
             -webkit-font-smoothing: antialiased;
         }
