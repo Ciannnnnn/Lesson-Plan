@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($email) || empty($password)) {
         $loginMessage = 'Please enter both email and password.';
-    } elseif ($email == "email" && $password == "password") {
+    } elseif ($email == "email@gmail.com" && $password == "password") {
         header('Location: Pages/dashboard.php');
         exit;
     } else {
