@@ -2,7 +2,17 @@
 $loginMessage = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $loginMessage = 'Sign-in is not connected yet. Please check back soon.';
+    $email = $_POST['email'] ?? '';
+    $password = $_POST['password'] ?? '';
+
+    if (empty($email) || empty($password)) {
+        $loginMessage = 'Please enter both email and password.';
+    } elseif ($email == "email" && $password == "password") {
+        header('Location: Pages/dashboard.php');
+        exit;
+    } else {
+        $loginMessage = 'Invalid email or password.';
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -57,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <button class="submit-button" type="submit">Sign in</button>
                     <?php if ($loginMessage !== ''): ?>
-                        <p class="message" role="status"><?php echo htmlspecialchars($loginMessage, ENT_QUOTES, 'UTF-8'); ?></p>
+                        
                     <?php endif; ?>
                 </form>
 
