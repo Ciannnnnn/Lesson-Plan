@@ -162,6 +162,7 @@ export default function TeacherDllEditorPage() {
     <PortalLayout
       title="Weekly DLL Editor"
       subtitle={`DepEd Order No. 42, s. 2016 • Week ${dll.week} (${dll.teachingDates})`}
+      stickyTopbar
       actions={
         <div className="btn-row no-print">
           {sideComments.length > 0 && (

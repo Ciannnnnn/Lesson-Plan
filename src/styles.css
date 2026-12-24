@@ -452,6 +452,13 @@ button, input, select, textarea { font: inherit; }
   flex-wrap: wrap;
 }
 
+.portal-topbar-sticky {
+  position: sticky;
+  top: 0;
+  background: rgba(20, 24, 22, .84);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .24);
+}
+
 .portal-topbar-title h1 {
   margin: 0;
   font-family: var(--font-serif);
@@ -1048,6 +1055,11 @@ button, input, select, textarea { font: inherit; }
   flex-direction: column;
 }
 
+.portal-topbar-sticky ~ .portal-content .editor-comments-rail {
+  top: calc(var(--sticky-topbar-height, 84px) + 20px);
+  max-height: calc(100vh - var(--sticky-topbar-height, 84px) - 40px);
+}
+
 @media (max-width: 1080px) {
   .modal-split-body,
   .editor-with-comments.has-sidebar {
@@ -1606,6 +1618,12 @@ button, input, select, textarea { font: inherit; }
   .portal-topbar {
     padding: 14px 16px;
     gap: 12px;
+  }
+
+  .portal-topbar-sticky {
+    position: relative;
+    background: var(--glass-topbar);
+    box-shadow: none;
   }
 
   .portal-topbar-title h1 { font-size: 20px; }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import schoolLogo from '../Assets/Pictures/zambalesNSH.jpg';
@@ -27,11 +27,19 @@ const ADMIN_NAV = [
   { key: 'teachers', label: 'Accounts & Faculty', path: '/admin/teachers', Icon: UsersIcon },
 ];
 
-export default function PortalLayout({ title, subtitle, actions, children }) {
+export default function PortalLayout({
+  title,
+  subtitle,
+  actions,
+  stickyTopbar = false,
+  children,
+}) {
   const { currentUser, schoolSettings, logout } = useApp();
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const topbarRef = useRef(null);
+  const [topbarHeight, setTopbarHeight] = useState(0);
 
   const isAdmin = currentUser?.role === 'admin';
   const navItems = isAdmin ? ADMIN_NAV : TEACHER_NAV;
@@ -39,6 +47,26 @@ export default function PortalLayout({ title, subtitle, actions, children }) {
   useEffect(() => {
     setSidebarOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!stickyTopbar || !topbarRef.current) {
+      setTopbarHeight(0);
+      return undefined;
+    }
+
+    const el = topbarRef.current;
+    const updateHeight = () => setTopbarHeight(el.offsetHeight);
+    updateHeight();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(updateHeight);
+      observer.observe(el);
+      return () => observer.disconnect();
+    }
+
+    window.addEventListener('resize', updateHeight);
+    return () => window.removeEventListener('resize', updateHeight);
+  }, [stickyTopbar]);
 
   function isActive(path) {
     if (path === '/teacher' || path === '/admin') {
@@ -115,8 +143,18 @@ export default function PortalLayout({ title, subtitle, actions, children }) {
         </div>
       </aside>
 
-      <div className="portal-main">
-        <header className="portal-topbar no-print">
+      <div
+        className="portal-main"
+        style={
+          stickyTopbar && topbarHeight
+            ? { '--sticky-topbar-height': `${topbarHeight}px` }
+            : undefined
+        }
+      >
+        <header
+          ref={topbarRef}
+          className={`portal-topbar no-print ${stickyTopbar ? 'portal-topbar-sticky' : ''}`}
+        >
           <div className="portal-topbar-left">
             <button
               type="button"
