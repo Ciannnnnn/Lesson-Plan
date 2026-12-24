@@ -30,7 +30,7 @@ button, input { font: inherit; }
   flex-direction: column;
   padding: 34px clamp(24px, 6vw, 88px) 25px;
   color: var(--ink);
-  background: #18211d url("../Assets/Pictures/bgBook.jpg") center / cover fixed no-repeat;
+  background: #18211d url("../src/Assets/Pictures/bgBook.jpg") center / cover fixed no-repeat;
 }
 
 .login-page::before {
