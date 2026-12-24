@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import schoolLogo from '../../Assets/Pictures/zambalesNSH.jpg';
+import schoolLogo from '../Assets/Pictures/zambalesNSH.jpg';
 import {
   CheckSquareIcon,
   ClipboardListIcon,

@@ -43,7 +43,7 @@ button, input, select, textarea { font: inherit; }
   flex-direction: column;
   padding: 34px clamp(24px, 6vw, 88px) 25px;
   color: #0c0c0c;
-  background: #18211d url("../Assets/Pictures/bgBook.jpg") center / cover fixed no-repeat;
+  background: #18211d url("./Assets/Pictures/bgBook.jpg") center / cover fixed no-repeat;
 }
 
 .login-page::before {
@@ -303,7 +303,7 @@ button, input, select, textarea { font: inherit; }
   min-height: 100vh;
   background:
     linear-gradient(125deg, rgba(16, 20, 18, .88) 0%, rgba(22, 26, 24, .82) 50%, rgba(14, 18, 16, .91) 100%),
-    url("../Assets/Pictures/bgBook.jpg") center / cover fixed no-repeat;
+    url("./Assets/Pictures/bgBook.jpg") center / cover fixed no-repeat;
   background-color: #161a18;
 }
 

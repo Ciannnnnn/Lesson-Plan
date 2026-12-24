@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import { useApp } from './context/AppContext';
-import schoolLogo from '../Assets/Pictures/zambalesNSH.jpg';
+import schoolLogo from './Assets/Pictures/zambalesNSH.jpg';
 import TeacherOverviewPage from './pages/teacher/TeacherOverviewPage';
 import TeacherDllEditorPage from './pages/teacher/TeacherDllEditorPage';
 import TeacherSubmissionsPage from './pages/teacher/TeacherSubmissionsPage';

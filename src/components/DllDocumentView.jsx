@@ -5,7 +5,7 @@ import {
   SCHOOL_DEFAULTS,
   formatShortDate,
 } from '../data/dllTemplates';
-import schoolLogo from '../../Assets/Pictures/zambalesNSH.jpg';
+import schoolLogo from '../Assets/Pictures/zambalesNSH.jpg';
 
 export default function DllDocumentView({ dll }) {
   if (!dll) return null;
